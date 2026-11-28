@@ -85,7 +85,7 @@ export default function HRDocuments() {
       supabase.from('hr_profiles').select('user_email,full_name,role,department,start_date').order('full_name'),
       supabase.from('staff_documents').select('*').order('created_at', { ascending: false }),
       supabase.from('payslips').select('*').order('uploaded_at', { ascending: false }),
-      supabase.from('onboarding_submissions').select('user_email,user_name,rtw_type,rtw_document_url,rtw_expiry,status').order('submitted_at', { ascending: false }),
+      supabase.from('onboarding_submissions').select('user_email,user_name,rtw_type,rtw_document_url:rtw_doc_url,rtw_expiry,status').order('submitted_at', { ascending: false }),
       supabase.from('portal_settings').select('key,value').like('key', 'staff_compliance:%'),
     ])
 
