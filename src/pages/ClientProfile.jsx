@@ -152,7 +152,7 @@ export default function ClientProfile() {
     if (!id) return
     Promise.all([
       supabase.from('clients').select('*').eq('id', id).maybeSingle(),
-      sbFetch(`/rest/v1/client_invoices?client_id=eq.${id}&order=created_at.desc`, { headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM' } }).then(r => r.json()),
+      sbFetch(`/rest/v1/client_invoices?client_id=eq.${id}&order=created_at.desc`, { headers: { apikey: 'sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt', Authorization: 'Bearer sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt' } }).then(r => r.json()),
     ]).then(async ([{ data: c }, { data: inv }]) => {
       if (!c) { navigate('/clients'); return }
       const [{ data: gc }, { data: localPayments }, { data: staffRows }] = await Promise.all([
@@ -447,7 +447,7 @@ export default function ClientProfile() {
   }
 
   const SB_URL = 'https://xtunnfdwltfesscmpove.supabase.co'
-  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM'
+  const SB_KEY = 'sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt'
   const sbHeaders = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }
 
   const createInvoice = async () => {
@@ -507,7 +507,7 @@ export default function ClientProfile() {
 
   const markPaid = async (invId) => {
     const SB_URL2 = 'https://xtunnfdwltfesscmpove.supabase.co'
-    const SB_KEY2 = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM'
+    const SB_KEY2 = 'sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt'
     await sbFetch(`/rest/v1/client_invoices?id=eq.${invId}`, {
       method: 'PATCH',
       headers: { 'apikey': SB_KEY2, 'Authorization': 'Bearer ' + SB_KEY2, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },

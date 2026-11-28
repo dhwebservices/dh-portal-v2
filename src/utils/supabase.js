@@ -16,7 +16,7 @@ export const SUPABASE_PROXY = Capacitor.isNativePlatform()
   : `${window.location.origin}/sb`
 
 // supabase-js insists on a key; the /sb route ignores it.
-const PUBLIC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM'
+const PUBLIC_KEY = 'sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt'
 
 async function staffToken() {
   if (Capacitor.isNativePlatform()) {

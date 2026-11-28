@@ -186,7 +186,7 @@ function ClientProfile({ client, onBack }) {
   useEffect(() => {
     setLoadInv(true)
     Promise.all([
-      sbFetch(`/rest/v1/client_invoices?client_email=eq.${encodeURIComponent(client.email)}&order=created_at.desc`, { headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM' } }).then(r => r.json()),
+      sbFetch(`/rest/v1/client_invoices?client_email=eq.${encodeURIComponent(client.email)}&order=created_at.desc`, { headers: { apikey: 'sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt', Authorization: 'Bearer sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt' } }).then(r => r.json()),
       supabase.from('client_payments').select('*').eq('client_email', client.email).order('created_at',{ascending:false}),
     ]).then(([{ data: inv }, { data: pay }]) => {
       setInvoices(Array.isArray(inv) ? inv : [])
@@ -291,7 +291,7 @@ function ClientProfile({ client, onBack }) {
   }
 
   const markPaid = async (id) => {
-    const WM_KEY2 = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dW5uZmR3bHRmZXNzY21wb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDkyNzAsImV4cCI6MjA4OTA4NTI3MH0.MaNZGpdSrn5kSTmf3kR87WCK_ga5Meze0ZvlZDkIjfM'
+    const WM_KEY2 = 'sb_publishable_EGqHepeD-Opey2OLrg-dmg_dCIjYmrt'
     await sbFetch(`/rest/v1/client_invoices?id=eq.${id}`, {
       method: 'PATCH',
       headers: { 'apikey': WM_KEY2, 'Authorization': 'Bearer ' + WM_KEY2, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
