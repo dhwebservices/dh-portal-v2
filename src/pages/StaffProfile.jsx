@@ -113,7 +113,7 @@ import {
 } from '../utils/staffSignDocuments'
 import { sendEmail } from '../utils/email'
 import { buildStaff360Timeline, buildStaffProfileCompleteness, formatProfileTimelineDate } from '../utils/profileTimeline'
-import { openSecureDocument } from '../utils/fileAccess'
+import { openSecureDocument, openStoredFile } from '../utils/fileAccess'
 import { fetchAuditLogs } from '../utils/auditApi'
 import { logAction, logSecurityEvent } from '../utils/audit'
 import {
@@ -5046,7 +5046,7 @@ export default function StaffProfile() {
                     <div style={{ display:'flex', justifyContent:'space-between', gap:12, alignItems:'center', flexWrap:'wrap', paddingTop:10, borderTop:'1px solid var(--border)' }}>
                       <div style={{ fontSize:12, color:'var(--sub)' }}>Open to preview or download, or remove if this file should no longer sit on the staff record.</div>
                       <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
-                        <a href={d.file_url} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Open document</a>
+                        <button type="button" onClick={() => openStoredFile(d.file_url)} className="btn btn-outline btn-sm">Open document</button>
                         <button className="btn btn-danger btn-sm" onClick={() => deleteDoc(d)}>Delete</button>
                       </div>
                     </div>
