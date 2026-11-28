@@ -61,8 +61,9 @@ export async function onRequest(context) {
 
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return deny(request, 500, 'Database is not configured.')
 
-  // Public bucket files: no token needed, send the browser straight to Supabase.
-  if (/^storage\/v1\/object\/public\//.test(path) && (request.method === 'GET' || request.method === 'HEAD')) {
+  // Public files, and signed links (the token in the query is the permission):
+  // no staff token needed, send the browser straight to Supabase.
+  if (/^storage\/v1\/object\/(public|sign)\//.test(path) && (request.method === 'GET' || request.method === 'HEAD')) {
     return Response.redirect(`${env.SUPABASE_URL}/${path}${url.search}`, 302)
   }
 

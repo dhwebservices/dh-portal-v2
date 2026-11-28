@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../utils/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { Button, FormField, FormLabel, FormInput, StatusBadge, Alert } from '../../components/ds'
+import { openStoredFile } from '../../utils/fileAccess'
 
 export default function HRPolicies() {
   const { user, can } = useAuth()
@@ -215,7 +216,7 @@ export default function HRPolicies() {
                     </div>
                   </div>
                   <div style={{ display:'flex', gap:8, flexShrink:0, flexWrap:'wrap' }}>
-                    <Button variant="secondary" onClick={() => window.open(p.file_url, '_blank', 'noreferrer')}>Open PDF</Button>
+                    <Button variant="secondary" onClick={() => openStoredFile(p.file_url)}>Open PDF</Button>
                   {isManager && (
                     <Button variant="secondary" style={{ color:'var(--color-red-500)' }} onClick={() => del(p)}>Delete</Button>
                   )}

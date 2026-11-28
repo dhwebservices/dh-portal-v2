@@ -7,6 +7,7 @@ import {
   resolveRightToWorkRecord,
 } from '../../utils/complianceRecords'
 import { Button, StatusBadge } from '../../components/ds'
+import { openStoredFile } from '../../utils/fileAccess'
 
 const DS_CARD = { background:'var(--color-bg-surface)', border:'1px solid var(--color-border)', borderRadius:'var(--border-radius-lg)' }
 const TONE_TO_VARIANT = { green:'active', amber:'warning', red:'error', blue:'info', grey: 'neutral' }
@@ -314,7 +315,7 @@ export default function HRDocuments() {
                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-text-primary)' }}>{doc.name}</div>
                     <div style={{ fontSize: 12.5, color: 'var(--color-text-secondary)', marginTop: 4 }}>{doc.staff_name || doc.staff_email} · {doc.type || 'Document'}</div>
                   </div>
-                  <Button variant="secondary" style={{ height:28, fontSize:12, padding:'0 8px' }} onClick={() => window.open(doc.file_url, '_blank', 'noreferrer')}>Open</Button>
+                  <Button variant="secondary" style={{ height:28, fontSize:12, padding:'0 8px' }} onClick={() => openStoredFile(doc.file_url)}>Open</Button>
                 </div>
               ))}
             </div>

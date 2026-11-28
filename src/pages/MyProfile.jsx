@@ -5,7 +5,7 @@ import { supabase } from '../utils/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import { mergeHrProfileWithOnboarding, pickBestProfileRow, syncOnboardingSubmissionToHrProfile } from '../utils/hrProfileSync'
 import { sendManagedNotification } from '../utils/notificationPreferences'
-import { openSecureDocument } from '../utils/fileAccess'
+import { openSecureDocument, openStoredFile } from '../utils/fileAccess'
 import { createPortalSignature } from '../utils/contracts'
 import {
   buildStaffSignDocumentBodyHtml,
@@ -1062,7 +1062,7 @@ export default function MyProfile() {
                     <td>{d.name}</td>
                     <td><StatusBadge variant="info">{d.type}</StatusBadge></td>
                     <td style={{ fontFamily:'var(--font-mono)', fontSize:11 }}>{new Date(d.created_at).toLocaleDateString('en-GB')}</td>
-                    <td><Button variant="secondary" style={{ height:28, fontSize:12, padding:'0 8px' }} onClick={() => window.open(d.file_url, '_blank', 'noreferrer')}>View</Button></td>
+                    <td><Button variant="secondary" style={{ height:28, fontSize:12, padding:'0 8px' }} onClick={() => openStoredFile(d.file_url)}>View</Button></td>
                   </tr>
                 ))}
               </tbody>
@@ -1157,7 +1157,7 @@ export default function MyProfile() {
                   <tr key={p.id}>
                     <td>{p.period}</td>
                     <td style={{ fontFamily:'var(--font-mono)', fontSize:11 }}>{new Date(p.uploaded_at||p.created_at).toLocaleDateString('en-GB')}</td>
-                    <td><Button variant="secondary" style={{ height:28, fontSize:12, padding:'0 8px' }} onClick={() => window.open(p.file_url, '_blank', 'noreferrer')}>Download</Button></td>
+                    <td><Button variant="secondary" style={{ height:28, fontSize:12, padding:'0 8px' }} onClick={() => openStoredFile(p.file_url)}>Download</Button></td>
                   </tr>
                 ))}
               </tbody>
