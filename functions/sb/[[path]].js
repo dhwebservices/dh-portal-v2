@@ -55,8 +55,10 @@ export async function onRequest(context) {
   const { request, env, params } = context
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(request) })
 
-  const parts = Array.isArray(params.path) ? params.path : [params.path].filter(Boolean)
-  const path = parts.map(encodeURIComponent).join('/')
+  // Forward the path exactly as the browser sent it. Re-encoding the route
+  // params double-encodes characters like @ and breaks storage signatures.
+  const url0 = new URL(request.url)
+  const path = url0.pathname.replace(/^\/sb\/?/, '')
   const url = new URL(request.url)
 
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return deny(request, 500, 'Database is not configured.')
