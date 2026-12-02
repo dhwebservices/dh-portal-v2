@@ -193,6 +193,11 @@ export async function requirePortalUserOrKey(request, env, permissionKey) {
   if (env.PORTAL_SURVEY_KEY && sameSecret(key, env.PORTAL_SURVEY_KEY)) {
     return { email: 'internal', name: 'Valleys Digital survey', internal: true }
   }
+  // The careers site (careers.dhwebsiteservices.co.uk) uses its own key to
+  // push "new application" alerts, so it can be revoked on its own.
+  if (env.PORTAL_CAREERS_KEY && sameSecret(key, env.PORTAL_CAREERS_KEY)) {
+    return { email: 'internal', name: 'DH careers site', internal: true }
+  }
   return requirePortalUser(request, env, permissionKey)
 }
 
